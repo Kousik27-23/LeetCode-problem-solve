@@ -5,7 +5,8 @@ class Solution {
        int j=num2.length()-1;
 
        int carry=0;
-       String result="";
+    //    String result="";
+    StringBuilder sb=new StringBuilder();
        while(i>=0 || j>=0 || carry>0)
        {
             int sum=carry;
@@ -19,11 +20,14 @@ class Solution {
                 sum=sum+(num2.charAt(j)-'0');
                 j--;
             }
-            int digit=sum%10;
+             int digit=sum%10;
+            // carry=sum/10;
+            // result=digit+result
+            sb.append(digit);
             carry=sum/10;
-            result=digit+result;
 
        }
-       return result;
+    //    return result;
+    return sb.reverse().toString();
     }
 }
