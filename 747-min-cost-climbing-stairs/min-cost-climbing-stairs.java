@@ -1,15 +1,29 @@
 class Solution {
     public int minCostClimbingStairs(int[] cost) 
     {
-        int n=cost.length;
-        int dp[]=new int[n];
 
-        dp[0]=cost[0];
-        dp[1]=cost[1];
-        for(int i=2;i<n;i++)
+        // T(n),s(n)
+        // int n=cost.length;
+        // int dp[]=new int[n];
+
+        // dp[0]=cost[0];
+        // dp[1]=cost[1];
+        // for(int i=2;i<n;i++)
+        // {
+        //     dp[i]=cost[i]+Math.min(dp[i-1],dp[i-2]);
+        // }
+        // return Math.min(dp[n-1],dp[n-2]);
+
+        //space optimization
+
+        int first=cost[0];
+        int second=cost[1];
+        for(int i=2;i<cost.length;i++)
         {
-            dp[i]=cost[i]+Math.min(dp[i-1],dp[i-2]);
+            int current=cost[i]+Math.min(first,second);
+            first=second;
+            second=current;
         }
-        return Math.min(dp[n-1],dp[n-2]);
+        return Math.min(first,second);
     }
 }
